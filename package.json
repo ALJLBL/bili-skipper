@@ -1,0 +1,19 @@
+{
+  "name": "bili-skipper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "smoke": "node tests/smoke.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.20",
+    "esbuild": "^0.27.0",
+    "playwright": "^1.57.0",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3"
+  }
+}

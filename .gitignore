@@ -1,0 +1,8 @@
+node_modules/
+.tools/
+test-results/
+*.log
+*.zip
+!downloads/QingTiao-1.0.0.zip
+dist/
+.env*

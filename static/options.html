@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>青跳 · 偏好设置</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body>
+    <header>
+      <div class="frame brand">
+        <img src="icons/48.png" width="34" height="34" alt="" />青跳 <span> B 站片段助手</span
+        ><small>Chrome 扩展　/　设置</small>
+      </div>
+    </header>
+    <main class="frame">
+      <div class="intro">
+        <div>
+          <h1>观看偏好</h1>
+          <p>打开视频页即开始识别。按内容类型，决定哪些片段值得跳过。</p>
+        </div>
+        <div class="sample" aria-label="进度条示意">
+          <div><b>商业广告</b> <span>02:20 – 02:48</span></div>
+          <i></i>
+        </div>
+      </div>
+      <form id="form">
+        <section>
+          <h2><span>01</span> 模型服务</h2>
+          <div class="pair">
+            <label
+              >服务商<select id="provider">
+                <option value="deepseek">DeepSeek</option>
+                <option value="qwen">通义千问 · 百炼</option>
+                <option value="custom">自定义 · OpenAI 兼容</option>
+              </select></label
+            >
+            <label
+              >模型名称<input required id="model" placeholder="填写模型名称" autocomplete="off"
+            /></label>
+          </div>
+          <div id="aliyun" hidden>
+            <div class="pair">
+              <label
+                >百炼地域<select id="region">
+                  <option value="cn-beijing">北京</option>
+                  <option value="ap-southeast-1">新加坡</option>
+                  <option value="us-east-1">弗吉尼亚</option>
+                  <option value="ap-northeast-1">日本</option>
+                </select></label
+              >
+              <label
+                >业务空间 ID<input
+                  id="workspace"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="可选，填写后生成专属地址"
+              /></label>
+            </div>
+          </div>
+          <label
+            >接口地址 <span class="hint">Base URL</span
+            ><input
+              id="base"
+              required
+              type="url"
+              spellcheck="false"
+              placeholder="https://example.com/v1"
+          /></label>
+          <p id="domain"></p>
+          <label for="key">API Key</label>
+          <div class="row">
+            <input
+              required
+              type="password"
+              id="key"
+              autocomplete="off"
+              placeholder="仅在本机保存"
+              spellcheck="false"
+            /><button id="reveal" type="button">显示</button
+            ><button type="button" id="test">测试连接</button>
+          </div>
+          <p class="note">
+            保存后，即使视频尚未播放，带时间戳的字幕也可能发给上述服务并产生费用。密钥保存在本机扩展存储中，未加密、不同步。测试连接仅发送简短测试内容。
+          </p>
+        </section>
+        <section>
+          <h2><span>02</span> 片段处理</h2>
+          <p>请选择每种内容的处理方式。绿色区间表示识别到的片段。</p>
+          <div id="modes"></div>
+        </section>
+        <section>
+          <h2><span>03</span> 提示与缓存</h2>
+          <div class="pair">
+            <label
+              >提前提示（秒）<input
+                required
+                id="lead"
+                type="number"
+                min="0"
+                max="60"
+                step="1"
+                value="5"
+              /><small>确认后仍会等到片段开始再跳过。</small></label
+            ><label
+              >缓存有效期（天）<input
+                required
+                id="days"
+                type="number"
+                min="1"
+                max="3650"
+                step="1"
+                value="30"
+              /><small>只缓存识别结果，不保留字幕原文。</small></label
+            >
+          </div>
+          <div class="tools">
+            <button id="clear" type="button">清除分析缓存</button
+            ><button type="button" id="forget">删除本机密钥</button>
+          </div>
+        </section>
+        <footer>
+          <output id="info" role="status">首次使用请完成设置</output
+          ><button class="primary" type="submit" id="save">保存并启用</button>
+        </footer>
+      </form>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>
